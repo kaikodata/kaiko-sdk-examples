@@ -79,15 +79,15 @@ path = "src/index_aggregated_ob_replay.rs"
 
 [dependencies]
 kaikosdk = { git = "https://github.com/kaikodata/kaiko-rust-sdk.git", tag = "1.43.0" }
-tonic = { version = "0.14.5", features = [
+tonic = { version = "0.14.9", features = [
     "tls-native-roots",
     "tls-aws-lc",
     "transport",
     "gzip"
 ] }
-tokio = { version = "1.50", default-features = false, features = [
+tokio = { version = "1.54", default-features = false, features = [
     "macros",
     "rt-multi-thread",
 ] }
-tokio-stream = { version = "0.1.18", default-features = false }
+tokio-stream = { version = "0.1.19", default-features = false }
 pbjson-types = { version = "0.9.0", default-features = false }

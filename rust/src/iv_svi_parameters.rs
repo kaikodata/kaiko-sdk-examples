@@ -32,7 +32,6 @@ async fn iv_svi_parameters(
             quote: "usd".into(),
         }),
         exchanges: "drbt".into(),
-        ..Default::default()
     });
 
     let mut stream = client.subscribe(request).await?.into_inner();
