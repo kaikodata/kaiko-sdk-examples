@@ -9,10 +9,9 @@ pub async fn new_channel() -> Result<(Channel, MetadataValue<Ascii>), Box<dyn st
         .connect()
         .await?;
 
-    let api_key =
-        std::env::var("KAIKO_API_KEY").map_err(|_| "KAIKO_API_KEY environment variable not set")?;
-
-    let token: MetadataValue<_> = format!("Bearer {}", api_key).parse()?;
+    let token: MetadataValue<_> = std::env::var("KAIKO_API_KEY")
+        .map(|api_key| format!("Bearer {}", api_key).parse())
+        .map_err(|_| "KAIKO_API_KEY environment variable not set")??;
 
     Ok((channel, token))
 }
