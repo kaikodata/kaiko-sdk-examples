@@ -526,7 +526,7 @@ dependencies = [
 [[package]]
 name = "kaikosdk"
 version = "0.1.0"
-source = "git+https://github.com/kaikodata/kaiko-rust-sdk.git?tag=1.43.0#1d09cde7e1d405d3932d6997dd93e2502ecd264e"
+source = "git+https://github.com/kaikodata/kaiko-rust-sdk.git?tag=1.45.0#555747d5a186cac58c6fd38f6986f4ef300c52c7"
 dependencies = [
  "pbjson",
  "pbjson-types",

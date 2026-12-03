@@ -916,6 +916,7 @@ public:
     StreamIndexOBRateRequestV1 request;
 
     request.add_index_codes("<YOUR_OB_RATE_CODE>");
+    request.set_detail(false); // true also sends the calculation (parameters + grid): ~97-99% of the message
 
     // Context for the client. It could be used to convey extra information to
     // the server and/or tweak certain RPC behaviors.
@@ -959,6 +960,7 @@ public:
     StreamIndexOBRateReplayRequestV1 request;
 
     request.add_index_codes("<YOUR_OB_RATE_CODE>");
+    request.set_detail(false); // true also sends the calculation (parameters + grid): ~97-99% of the message
 
     // Replays cover the last 48 hours: here, one minute ending one hour ago.
     auto end = std::chrono::system_clock::now() - std::chrono::hours(1);

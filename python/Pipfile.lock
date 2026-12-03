@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "f5d452e0a13ae5aea3d5828684a3bc82e36d00ed4977787499d922684a320762"
+            "sha256": "c3f89fb04ed7c39f6c8fccf863b6ed1340214fc7fb03d3eb9cfa34c216d4cb6c"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -86,11 +86,11 @@
         },
         "kaikosdk": {
             "hashes": [
-                "sha256:a1b32776efec5f2a2dcbdc781d61852b035f766945be51205eaff8b694158ad8",
-                "sha256:a63cc6442d0641ac8477433c88c58f6959b64ab6a2451549b4a00340416142f0"
+                "sha256:4e4ae7a054c4f135b8cb82b1c2dec2176c88ae421ec1860f58513df0da55d685",
+                "sha256:cc3e05e80d82d35ab95dcd2cbd622ec5e72b5e6744afb882e62ec005fd91dae0"
             ],
             "index": "pypi",
-            "version": "==1.43.0"
+            "version": "==1.45.0"
         },
         "protobuf": {
             "hashes": [

@@ -835,7 +835,8 @@ namespace TestSdk
             {
                 var req = new StreamIndexOBRateRequestV1
                 {
-                    IndexCodes = { "<YOUR_OB_RATE_CODE>" }
+                    IndexCodes = { "<YOUR_OB_RATE_CODE>" },
+                    Detail = false, // true also sends the calculation (parameters + grid): ~97-99% of the message
                 };
                 var reply = client.Subscribe(req, null, null, sourcet.Token);
                 var stream = reply.ResponseStream;
@@ -881,6 +882,7 @@ namespace TestSdk
                 var req = new StreamIndexOBRateReplayRequestV1
                 {
                     IndexCodes = { "<YOUR_OB_RATE_CODE>" },
+                    Detail = false, // true also sends the calculation (parameters + grid): ~97-99% of the message
                     Interval = new DataInterval
                     {
                         StartTime = Timestamp.FromDateTimeOffset(start),

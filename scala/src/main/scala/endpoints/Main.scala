@@ -581,7 +581,8 @@ object Main {
       .withCallCredentials(callCredentials)
 
     val request = StreamIndexOBRateRequestV1(
-      indexCodes = Seq("<YOUR_OB_RATE_CODE>")
+      indexCodes = Seq("<YOUR_OB_RATE_CODE>"),
+      detail = false // true also sends the calculation (parameters + grid): ~97-99% of the message
     )
 
     // Run the request and get results
@@ -608,6 +609,7 @@ object Main {
 
     val request = StreamIndexOBRateReplayRequestV1(
       indexCodes = Seq("<YOUR_OB_RATE_CODE>"),
+      detail = false, // true also sends the calculation (parameters + grid): ~97-99% of the message
       interval = Some(DataInterval(
         startTime = Some(Timestamp(seconds = start.getEpochSecond)),
         endTime = Some(Timestamp(seconds = end.getEpochSecond))

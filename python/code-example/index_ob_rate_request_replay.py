@@ -25,6 +25,7 @@ def index_ob_rate_request(channel: grpc.Channel):
         stub = sdk_pb2_grpc.StreamIndexOBRateReplayServiceV1Stub(channel)
         responses = stub.Subscribe(pb_index_ob_rate.StreamIndexOBRateReplayRequestV1(
             index_codes = ["<YOUR_OB_RATE_CODE>"],
+            detail = False,  # True also sends the calculation (parameters + grid): ~97-99% of the message
             interval={
                 'start_time': start,
                 'end_time': end
