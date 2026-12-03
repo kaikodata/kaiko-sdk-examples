@@ -559,6 +559,7 @@ public class Main {
                 StreamIndexOBRateRequestV1 request = StreamIndexOBRateRequestV1
                         .newBuilder()
                         .addIndexCodes("<YOUR_OB_RATE_CODE>")
+                        .setDetail(false) // true also sends the calculation (parameters + grid): ~97-99% of the message
                         .build();
 
                 StreamIndexOBRateServiceV1Grpc.StreamIndexOBRateServiceV1BlockingStub stub = StreamIndexOBRateServiceV1Grpc
@@ -586,6 +587,7 @@ public class Main {
                 StreamIndexOBRateReplayRequestV1 request = StreamIndexOBRateReplayRequestV1
                         .newBuilder()
                         .addIndexCodes("<YOUR_OB_RATE_CODE>")
+                        .setDetail(false) // true also sends the calculation (parameters + grid): ~97-99% of the message
                         .setInterval(DataInterval.newBuilder()
                                 .setStartTime(Timestamp.newBuilder().setSeconds(start.getEpochSecond()).build())
                                 .setEndTime(Timestamp.newBuilder().setSeconds(end.getEpochSecond()).build())

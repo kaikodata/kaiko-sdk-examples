@@ -815,6 +815,7 @@ func indexOBRateRequest(
 	cli := pb.NewStreamIndexOBRateServiceV1Client(conn)
 	request := index_ob_rate_v1.StreamIndexOBRateRequestV1{
 		IndexCodes: []string{"<YOUR_OB_RATE_CODE>"},
+		Detail:     false, // true also sends the calculation (parameters + grid): ~97-99% of the message
 	}
 
 	sub, err := cli.Subscribe(ctx, &request)
@@ -846,6 +847,7 @@ func indexOBRateReplayRequest(
 	start := end.Add(-time.Minute)
 	request := index_ob_rate_v1.StreamIndexOBRateReplayRequestV1{
 		IndexCodes: []string{"<YOUR_OB_RATE_CODE>"},
+		Detail:     false, // true also sends the calculation (parameters + grid): ~97-99% of the message
 		Interval: &core.DataInterval{
 			StartTime: timestamppb.New(start),
 			EndTime:   timestamppb.New(end),

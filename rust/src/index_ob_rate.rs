@@ -35,6 +35,7 @@ async fn index_ob_rate(
 
     let request = Request::new(StreamIndexObRateRequestV1 {
         index_codes: vec!["<YOUR_OB_RATE_CODE>".into()],
+        detail: false, // true also sends the calculation (parameters + grid): ~97-99% of the message
     });
 
     let stream = client.subscribe(request).await?.into_inner();

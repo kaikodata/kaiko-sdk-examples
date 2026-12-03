@@ -78,7 +78,7 @@ name = "index_aggregated_ob_replay"
 path = "src/index_aggregated_ob_replay.rs"
 
 [dependencies]
-kaikosdk = { git = "https://github.com/kaikodata/kaiko-rust-sdk.git", tag = "1.43.0" }
+kaikosdk = { git = "https://github.com/kaikodata/kaiko-rust-sdk.git", tag = "1.45.0" }
 tonic = { version = "0.14.9", features = [
     "tls-native-roots",
     "tls-aws-lc",

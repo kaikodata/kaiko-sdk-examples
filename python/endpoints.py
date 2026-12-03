@@ -150,7 +150,8 @@ def index_ob_rate_request(channel: grpc.Channel):
         with channel:
             stub = sdk_pb2_grpc.StreamIndexOBRateServiceV1Stub(channel)
             responses = stub.Subscribe(pb_index_ob_rate.StreamIndexOBRateRequestV1(
-                index_codes = ["<YOUR_OB_RATE_CODE>"]
+                index_codes = ["<YOUR_OB_RATE_CODE>"],
+                detail = False,  # True also sends the calculation (parameters + grid): ~97-99% of the message
             ))
             for response in responses:
                 # for debug purpose only, don't use MessageToJson in the reading loop in production

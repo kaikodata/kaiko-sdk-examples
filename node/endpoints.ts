@@ -764,6 +764,7 @@ const indexOBRateRequest = (creds: grpc.CallCredentials): void => {
     const request = new StreamIndexOBRateRequestV1();
 
     request.setIndexCodesList(["<YOUR_OB_RATE_CODE>"]);
+    request.setDetail(false); // true also sends the calculation (parameters + grid): ~97-99% of the message
 
     // Run the request and get results
     const call = client.subscribe(request);
@@ -808,6 +809,7 @@ const indexOBRateReplayRequest = (creds: grpc.CallCredentials): void => {
     dt.setEndTime(end);
 
     request.setIndexCodesList(["<YOUR_OB_RATE_CODE>"]);
+    request.setDetail(false); // true also sends the calculation (parameters + grid): ~97-99% of the message
     request.setInterval(dt);
 
     // Run the request and get results

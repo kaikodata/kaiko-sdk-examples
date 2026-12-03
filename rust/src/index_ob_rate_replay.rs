@@ -39,6 +39,7 @@ async fn index_ob_rate_replay(
 
     let request = Request::new(StreamIndexObRateReplayRequestV1 {
         index_codes: vec!["<YOUR_OB_RATE_CODE>".into()],
+        detail: false, // true also sends the calculation (parameters + grid): ~97-99% of the message
         interval: Some(DataInterval {
             start_time: Some(Timestamp {
                 seconds: start_time.as_secs() as i64,
